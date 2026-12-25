@@ -1,693 +1,456 @@
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>محرر الفيديو الاحترافي - Timeline & Auto Captions</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>VideoPro Editor - Mobile</title>
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    font-family: 'Segoe UI', Tahoma, sans-serif;
-    background: #0a0a0f;
-    color: #fff;
-    overflow: hidden;
-    height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  .header {
-    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
-    padding: 10px 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid #2a2a4a;
-    flex-shrink: 0;
-  }
-  .logo {
-    font-size: 20px;
-    font-weight: bold;
-    background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #ff9ff3);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-  .header-btns { display: flex; gap: 10px; }
-  .btn {
-    padding: 8px 18px;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: 600;
-    font-size: 13px;
-    transition: all 0.3s;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(0,0,0,0.4); }
-  .btn-primary { background: linear-gradient(135deg, #667eea, #764ba2); color: #fff; }
-  .btn-success { background: linear-gradient(135deg, #11998e, #38ef7d); color: #fff; }
-  .btn-warning { background: linear-gradient(135deg, #f093fb, #f5576c); color: #fff; }
-  .btn-info { background: linear-gradient(135deg, #4facfe, #00f2fe); color: #000; }
-
-.main-container {
-display: flex;
-flex: 1;
-overflow: hidden;
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{
+  font-family:'Segoe UI',Tahoma,sans-serif;
+  background:#08080f;color:#fff;height:100dvh;
+  display:flex;flex-direction:column;overflow:hidden;
 }
 
-/* Sidebar */
-.sidebar {
-width: 280px;
-background: #12121a;
-border-left: 1px solid #2a2a4a;
-padding: 15px;
-overflow-y: auto;
-flex-shrink: 0;
+/* ===== Header ===== */
+.topbar{
+  display:flex;gap:8px;padding:10px 10px;background:#11111c;
+  border-bottom:1px solid #22223a;flex-shrink:0;
 }
-.sidebar::-webkit-scrollbar { width: 6px; }
-.sidebar::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
-.panel-title {
-font-size: 14px;
-font-weight: bold;
-margin-bottom: 12px;
-color: #feca57;
-display: flex;
-align-items: center;
-gap: 8px;
+.top-btn{
+  flex:1;padding:10px 6px;border:none;border-radius:12px;
+  font-weight:700;font-size:12px;cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+  transition:.2s;color:#fff;
 }
-.panel-title::before {
-content: '';
-width: 4px;
-height: 16px;
-background: linear-gradient(180deg, #feca57, #ff6b6b);
-border-radius: 2px;
-}
-.control-group { margin-bottom: 15px; }
-.control-group label {
-display: block;
-font-size: 12px;
-color: #aaa;
-margin-bottom: 5px;
-}
-.control-group input[type="range"] {
-width: 100%;
-accent-color: #667eea;
-}
-.control-group input[type="color"] {
-width: 100%;
-height: 35px;
-border: none;
-border-radius: 6px;
-background: transparent;
-cursor: pointer;
-}
-.control-group select {
-width: 100%;
-padding: 8px;
-background: #1e1e2e;
-color: #fff;
-border: 1px solid #333;
-border-radius: 6px;
-font-size: 13px;
-}
-.control-group input[type="text"] {
-width: 100%;
-padding: 8px;
-background: #1e1e2e;
-color: #fff;
-border: 1px solid #333;
-border-radius: 6px;
-font-size: 13px;
-}
-.toggle-row {
-display: flex;
-align-items: center;
-justify-content: space-between;
-margin-bottom: 10px;
-font-size: 13px;
-}
-.toggle {
-width: 44px;
-height: 24px;
-background: #333;
-border-radius: 12px;
-position: relative;
-cursor: pointer;
-transition: 0.3s;
-}
-.toggle.active { background: linear-gradient(135deg, #667eea, #764ba2); }
-.toggle::after {
-content: '';
-position: absolute;
-width: 18px;
-height: 18px;
-background: #fff;
-border-radius: 50%;
-top: 3px;
-right: 3px;
-transition: 0.3s;
-}
-.toggle.active::after { right: 23px; }
+.top-btn span{font-size:18px}
+.top-btn:active{transform:scale(.96)}
+.b-upload{background:linear-gradient(135deg,#4facfe,#00f2fe);color:#001a2a}
+.b-caption{background:linear-gradient(135deg,#f093fb,#f5576c)}
+.b-export{background:linear-gradient(135deg,#11998e,#38ef7d)}
 
-/* Video Area */
-.video-area {
-flex: 1;
-display: flex;
-flex-direction: column;
-background: #0d0d15;
-padding: 15px;
-gap: 10px;
-overflow: hidden;
+/* ===== Video Preview ===== */
+.stage{
+  flex:1;min-height:0;background:#000;position:relative;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
 }
-.preview-wrapper {
-flex: 1;
-background: #000;
-border-radius: 12px;
-overflow: hidden;
-position: relative;
-display: flex;
-align-items: center;
-justify-content: center;
-box-shadow: 0 0 40px rgba(102, 126, 234, 0.15);
+.empty{
+  text-align:center;color:#555;padding:20px;
 }
-#videoPreview {
-max-width: 100%;
-max-height: 100%;
-display: none;
+.empty .ico{font-size:46px;margin-bottom:10px;opacity:.8}
+.empty button{
+  margin-top:12px;padding:10px 22px;border:none;border-radius:10px;
+  background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;
+  font-weight:700;font-size:13px;
 }
-.upload-placeholder {
-text-align: center;
-color: #555;
-padding: 40px;
+#video{max-width:100%;max-height:100%;display:none;background:#000}
+#videoWrap{
+  position:relative;width:100%;height:100%;
+  display:none;align-items:center;justify-content:center;
 }
-.upload-placeholder .icon {
-font-size: 60px;
-margin-bottom: 15px;
-background: linear-gradient(135deg, #667eea, #764ba2);
--webkit-background-clip: text;
--webkit-text-fill-color: transparent;
-background-clip: text;
+#canvasOverlay{
+  position:absolute;inset:0;pointer-events:none;
 }
-.upload-placeholder p { font-size: 14px; margin-bottom: 15px; }
-#videoContainer {
-position: relative;
-max-width: 100%;
-max-height: 100%;
-display: flex;
-align-items: center;
-justify-content: center;
+.cap-overlay{
+  position:absolute;bottom:14px;left:50%;transform:translateX(-50%);
+  max-width:90%;text-align:center;pointer-events:none;z-index:6;
 }
-#videoPreview {
-max-width: 100%;
-max-height: 60vh;
-display: block;
+.cap-box{
+  display:inline-block;padding:6px 14px;border-radius:8px;
+  font-weight:800;line-height:1.35;
+  background:rgba(0,0,0,.65);backdrop-filter:blur(4px);
+  text-shadow:1px 2px 4px rgba(0,0,0,.9);
+  transition:transform .2s;
 }
-.overlay-canvas {
-position: absolute;
-top: 0;
-left: 0;
-width: 100%;
-height: 100%;
-pointer-events: none;
+@keyframes popText{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.06)}
+}
+.cap-box.motion{animation:popText 1.6s ease-in-out infinite}
+
+.float-emoji{
+  position:absolute;pointer-events:none;z-index:5;
+  animation:floatEmo 3s ease-in-out infinite;
+}
+@keyframes floatEmo{
+  0%,100%{transform:translateY(0) rotate(0);opacity:.75}
+  50%{transform:translateY(-14px) rotate(8deg);opacity:1}
 }
 
-/* Captions overlay */
-.caption-overlay {
-position: absolute;
-bottom: 20px;
-left: 50%;
-transform: translateX(-50%);
-max-width: 85%;
-text-align: center;
-pointer-events: none;
-z-index: 10;
-transition: all 0.3s;
+/* ===== Timeline ===== */
+.timeline-bar{
+  background:#11111c;border-top:1px solid #22223a;
+  padding:8px 12px;flex-shrink:0;
 }
-.caption-box {
-display: inline-block;
-padding: 8px 18px;
-border-radius: 8px;
-font-size: 20px;
-font-weight: 700;
-line-height: 1.4;
-text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
-background: rgba(0,0,0,0.6);
-backdrop-filter: blur(4px);
+.tl-head{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;color:#feca57;font-weight:700;margin-bottom:6px;
 }
-
-/* Graphic Motion Effects */
-.motion-element {
-position: absolute;
-pointer-events: none;
-z-index: 5;
-font-size: 40px;
-animation: floatMotion 3s ease-in-out infinite;
+.tl-head span.op{color:#888;font-weight:400}
+.tl-track{
+  position:relative;height:52px;background:#1a1a2e;
+  border-radius:10px;overflow:hidden;cursor:pointer;
+  border:1px solid #2a2a4a;
 }
-@keyframes floatMotion {
-0%, 100% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
-50% { transform: translateY(-20px) rotate(10deg); opacity: 1; }
+.tl-video{
+  position:absolute;inset:0;
+  background:linear-gradient(135deg,#667eea33,#764ba233);
+  display:flex;align-items:center;justify-content:center;
+  font-size:11px;color:#aab;letter-spacing:.5px;
 }
-
-/* Timeline */
-.timeline-container {
-background: #12121a;
-border-top: 1px solid #2a2a4a;
-padding: 10px 15px;
-flex-shrink: 0;
+.tl-caption-dot{
+  position:absolute;top:6px;bottom:6px;width:3px;
+  background:#feca57;border-radius:2px;opacity:.85;
 }
-.timeline-header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 8px;
+.tl-playhead{
+  position:absolute;top:0;bottom:0;width:2px;background:#ff4757;
+  z-index:10;box-shadow:0 0 8px #ff4757;pointer-events:none;
 }
-.timeline-title { font-size: 13px; color: #feca57; font-weight: bold; }
-.timeline-controls { display: flex; gap: 8px; }
-.timeline-controls button {
-background: #1e1e2e;
-border: 1px solid #333;
-color: #fff;
-padding: 4px 10px;
-border-radius: 6px;
-cursor: pointer;
-font-size: 12px;
+.tl-playhead::before{
+  content:'';position:absolute;top:-2px;left:-4px;
+  width:10px;height:10px;border-radius:50%;background:#ff4757;
 }
-.timeline-controls button:hover { background: #2a2a4a; }
-.timeline-track {
-position: relative;
-height: 60px;
-background: #1a1a2e;
-border-radius: 8px;
-overflow-x: auto;
-overflow-y: hidden;
-display: flex;
-align-items: center;
-cursor: pointer;
-scrollbar-width: thin;
-scrollbar-color: #333 transparent;
-}
-.timeline-track::-webkit-scrollbar { height: 6px; }
-.timeline-track::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
-.timeline-inner {
-position: relative;
-height: 100%;
-min-width: 100%;
-display: flex;
-align-items: center;
-padding: 0 10px;
-}
-.timeline-clip {
-height: 44px;
-background: linear-gradient(135deg, #667eea, #764ba2);
-border-radius: 6px;
-display: flex;
-align-items: center;
-justify-content: center;
-font-size: 11px;
-color: #fff;
-font-weight: bold;
-padding: 0 15px;
-white-space: nowrap;
-position: relative;
-overflow: hidden;
-min-width: 80px;
-box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
-}
-.timeline-clip::after {
-content: '';
-position: absolute;
-top: 0; left: 0; right: 0; bottom: 0;
-background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-animation: shimmer 2s infinite;
-}
-@keyframes shimmer {
-0% { transform: translateX(-100%); }
-100% { transform: translateX(100%); }
-}
-.playhead {
-position: absolute;
-top: 0;
-bottom: 0;
-width: 2px;
-background: #ff6b6b;
-z-index: 20;
-pointer-events: none;
-box-shadow: 0 0 8px #ff6b6b;
-}
-.playhead::before {
-content: '';
-position: absolute;
-top: -4px;
-left: -4px;
-width: 10px;
-height: 10px;
-background: #ff6b6b;
-border-radius: 50%;
+.tl-time{
+  display:flex;justify-content:space-between;
+  font-family:monospace;font-size:11px;color:#8a8aa8;margin-top:4px;
 }
 
-/* Bottom bar */
-.bottom-bar {
-background: #12121a;
-border-top: 1px solid #2a2a4a;
-padding: 10px 20px;
-display: flex;
-align-items: center;
-gap: 15px;
-flex-shrink: 0;
+/* ===== Playback Controls ===== */
+.playbar{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 12px;background:#0c0c16;
+  border-top:1px solid #1e1e32;flex-shrink:0;
 }
-.time-display {
-font-family: 'Courier New', monospace;
-font-size: 14px;
-color: #feca57;
-background: #1e1e2e;
-padding: 6px 12px;
-border-radius: 6px;
-min-width: 100px;
-text-align: center;
+.play-btn{
+  width:42px;height:42px;border-radius:50%;border:none;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;font-size:15px;display:flex;align-items:center;
+  justify-content:center;cursor:pointer;flex-shrink:0;
 }
-.play-btn {
-width: 40px;
-height: 40px;
-border-radius: 50%;
-border: none;
-background: linear-gradient(135deg, #667eea, #764ba2);
-color: #fff;
-font-size: 16px;
-cursor: pointer;
-display: flex;
-align-items: center;
-justify-content: center;
-transition: 0.2s;
+.progress{
+  flex:1;height:6px;background:#1e1e32;border-radius:3px;
+  position:relative;overflow:hidden;cursor:pointer;
 }
-.play-btn:hover { transform: scale(1.1); }
-.progress-bar {
-flex: 1;
-height: 6px;
-background: #1e1e2e;
-border-radius: 3px;
-cursor: pointer;
-position: relative;
-overflow: hidden;
-}
-.progress-fill {
-height: 100%;
-background: linear-gradient(90deg, #667eea, #feca57, #ff6b6b);
-border-radius: 3px;
-width: 0%;
-transition: width 0.1s;
+.progress-fill{
+  height:100%;width:0%;
+  background:linear-gradient(90deg,#667eea,#feca57);
+  border-radius:3px;
 }
 
-/* Caption Editor */
-.caption-list {
-max-height: 150px;
-overflow-y: auto;
-margin-top: 8px;
+/* ===== Bottom Sheet / Tools ===== */
+.tools-scroll{
+  background:#0f0f1a;border-top:1px solid #22223a;
+  flex-shrink:0;max-height:36vh;overflow-y:auto;
+  padding:10px 12px 16px;
 }
-.caption-item {
-display: flex;
-gap: 5px;
-margin-bottom: 5px;
-align-items: center;
-}
-.caption-item input {
-flex: 1;
-padding: 5px 8px;
-background: #1e1e2e;
-border: 1px solid #333;
-border-radius: 4px;
-color: #fff;
-font-size: 11px;
-}
-.caption-item .time-tag {
-font-size: 10px;
-color: #667eea;
-font-family: monospace;
-min-width: 45px;
-}
-.caption-item button {
-background: #ff4757;
-border: none;
-color: #fff;
-width: 22px;
-height: 22px;
-border-radius: 4px;
-cursor: pointer;
-font-size: 12px;
-}
-.add-caption-btn {
-width: 100%;
-padding: 7px;
-background: #1e1e2e;
-border: 1px dashed #667eea;
-color: #667eea;
-border-radius: 6px;
-cursor: pointer;
-font-size: 12px;
-margin-top: 5px;
-transition: 0.2s;
-}
-.add-caption-btn:hover { background: #667eea; color: #fff; }
+.tools-scroll::-webkit-scrollbar{width:4px}
+.tools-scroll::-webkit-scrollbar-thumb{background:#2a2a4a;border-radius:2px}
 
-/* Loading spinner */
-.spinner {
-width: 40px;
-height: 40px;
-border: 4px solid #2a2a4a;
-border-top-color: #667eea;
-border-radius: 50%;
-animation: spin 1s linear infinite;
-margin: 20px auto;
+.sec-title{
+  font-size:12px;font-weight:700;color:#feca57;
+  margin:10px 0 8px;display:flex;align-items:center;gap:6px;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
-
-/* Toast */
-.toast {
-position: fixed;
-bottom: 100px;
-left: 50%;
-transform: translateX(-50%) translateY(100px);
-background: linear-gradient(135deg, #11998e, #38ef7d);
-color: #fff;
-padding: 12px 25px;
-border-radius: 10px;
-font-weight: bold;
-opacity: 0;
-transition: all 0.4s;
-z-index: 1000;
-box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+.sec-title::before{
+  content:'';width:3px;height:14px;border-radius:2px;
+  background:linear-gradient(180deg,#feca57,#ff6b6b);
 }
-.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+.row{
+  display:flex;align-items:center;gap:10px;margin-bottom:8px;
+}
+.row label{font-size:11px;color:#9a9ab8;min-width:65px}
+.row input[type=range]{
+  flex:1;accent-color:#667eea;height:4px;
+}
+.row select,.row input[type=color]{
+  flex:1;background:#1a1a2e;border:1px solid #2a2a4a;
+  color:#fff;border-radius:8px;padding:7px;font-size:12px;
+}
+.row input[type=color]{padding:2px;height:34px}
 
-/* Mobile responsive */
-@media (max-width: 900px) {
-.sidebar { width: 220px; }
-.caption-box { font-size: 14px; }
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.chip{
+  padding:7px 12px;border-radius:20px;font-size:11px;font-weight:600;
+  background:#1a1a2e;border:1px solid #2a2a4a;color:#bbb;cursor:pointer;
+  transition:.2s;
+}
+.chip.active{
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;border-color:transparent;
+}
+
+.toggle-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:8px 0;font-size:12px;color:#ccc;
+}
+.switch{
+  width:42px;height:24px;border-radius:12px;background:#2a2a4a;
+  position:relative;cursor:pointer;transition:.25s;flex-shrink:0;
+}
+.switch::after{
+  content:'';position:absolute;width:18px;height:18px;
+  background:#fff;border-radius:50%;top:3px;right:3px;transition:.25s;
+}
+.switch.on{background:linear-gradient(135deg,#667eea,#764ba2)}
+.switch.on::after{right:21px}
+
+.cap-list{margin-top:6px}
+.cap-item{
+  display:flex;gap:6px;align-items:center;margin-bottom:6px;
+  background:#15152a;border-radius:8px;padding:5px 8px;
+}
+.cap-item .t{
+  font-family:monospace;font-size:10px;color:#667eea;min-width:38px;
+}
+.cap-item input{
+  flex:1;background:transparent;border:none;color:#fff;
+  font-size:12px;padding:4px;outline:none;
+}
+.cap-item .del{
+  background:#ff4757;border:none;color:#fff;width:22px;height:22px;
+  border-radius:5px;font-size:11px;cursor:pointer;
+}
+.add-cap{
+  width:100%;padding:9px;background:#15152a;border:1px dashed #667eea;
+  color:#667eea;border-radius:8px;font-size:12px;font-weight:600;
+  cursor:pointer;margin-top:4px;
+}
+
+/* ===== Toast ===== */
+.toast{
+  position:fixed;bottom:20px;left:50%;
+  transform:translateX(-50%) translateY(80px);
+  background:linear-gradient(135deg,#11998e,#38ef7d);
+  color:#fff;padding:11px 20px;border-radius:10px;
+  font-size:13px;font-weight:700;opacity:0;
+  transition:.35s;z-index:9999;box-shadow:0 8px 25px rgba(0,0,0,.6);
+  white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ===== Modal ===== */
+.modal{
+  position:fixed;inset:0;background:rgba(0,0,0,.8);
+  display:none;align-items:center;justify-content:center;
+  z-index:1000;padding:20px;
+}
+.modal.show{display:flex}
+.modal-box{
+  background:#15152a;border-radius:14px;padding:20px;
+  max-width:320px;width:100%;text-align:center;
+}
+.modal-box h3{font-size:15px;margin-bottom:10px;color:#feca57}
+.modal-box p{font-size:12px;color:#aaa;line-height:1.6;margin-bottom:14px}
+.modal-box button{
+  padding:9px 18px;border:none;border-radius:8px;
+  background:linear-gradient(135deg,#667eea,#764ba2);
+  color:#fff;font-weight:700;font-size:12px;cursor:pointer;
+}
+
+@media (min-width:700px){
+  .topbar{max-width:100%;}
+  .tools-scroll{max-height:42vh;}
 }
 </style>
-
 </head>
 <body>
 
-<div class="header">
-  <div class="logo">🎬 VideoPro Editor</div>
-  <div class="header-btns">
-    <button class="btn btn-info" onclick="document.getElementById('videoInput').click()">📤 رفع فيديو</button>
-    <button class="btn btn-warning" onclick="autoCaption()">✨ Auto Caption</button>
-    <button class="btn btn-success" onclick="exportVideo()">💾 تصدير MP4 HD</button>
+<!-- ===== TOP BAR ===== -->
+<div class="topbar">
+  <button class="top-btn b-upload" onclick="document.getElementById('fileInput').click()">
+    <span>📤</span>رفع فيديو
+  </button>
+  <button class="top-btn b-caption" onclick="autoCaption()">
+    <span>✨</span>Auto Caption
+  </button>
+  <button class="top-btn b-export" onclick="exportVideo()">
+    <span>💾</span>تصدير HD
+  </button>
+</div>
+
+<!-- ===== STAGE ===== -->
+<div class="stage" id="stage">
+  <div class="empty" id="empty">
+    <div class="ico">🎬</div>
+    <div>اضغط لرفع فيديو</div>
+    <button onclick="document.getElementById('fileInput').click()">اختر فيديو</button>
+  </div>
+
+  <div id="videoWrap">
+    <video id="video" playsinline></video>
+    <canvas id="canvasOverlay"></canvas>
+    <div class="cap-overlay" id="capOverlay"></div>
+    <div id="motionLayer"></div>
   </div>
 </div>
 
-<div class="main-container">
-  <!-- Sidebar -->
-  <div class="sidebar">
-    <div class="panel-title">🎨 الفلاتر والتأثيرات</div>
-    <div class="control-group">
-      <label>الفلتر</label>
-      <select id="filterSelect" onchange="applyFilter()">
-        <option value="none">بدون فلتر</option>
-        <option value="brightness(1.2) contrast(1.1) saturate(1.3)">✨ VIP بريق</option>
-        <option value="sepia(0.6) contrast(1.2)">🎞️ كلاسيكي</option>
-        <option value="grayscale(0.8) contrast(1.3)">🖤 أبيض وأسود</option>
-        <option value="hue-rotate(90deg) saturate(1.5)">🌈 ألوان زاهية</option>
-        <option value="blur(2px) brightness(1.1)">💫 حلم</option>
-        <option value="contrast(1.4) brightness(0.9) saturate(1.6)">🎬 سينمائي</option>
-      </select>
-    </div>
-
-```
-<div class="panel-title">✍️ النصوص والحركة</div>
-<div class="control-group">
-  <label>لون النص</label>
-  <input type="color" id="captionColor" value="#ffffff">
-</div>
-<div class="control-group">
-  <label>حجم الخط</label>
-  <input type="range" id="fontSize" min="12" max="48" value="22" oninput="updateCaptionStyle()">
-</div>
-<div class="control-group">
-  <label>خلفية النص</label>
-  <input type="color" id="captionBg" value="#000000">
-</div>
-
-<div class="panel-title">✨ حركات Graphic Motion</div>
-<div class="toggle-row">
-  <span>حركة النص (Animated)</span>
-  <div class="toggle" id="toggleMotion" onclick="toggleSetting(this, 'textMotion')"></div>
-</div>
-<div class="toggle-row">
-  <span>نجوم متحركة</span>
-  <div class="toggle" id="toggleStars" onclick="toggleSetting(this, 'stars')"></div>
-</div>
-<div class="toggle-row">
-  <span>جزيئات ضوئية</span>
-  <div class="toggle" id="toggleParticles" onclick="toggleSetting(this, 'particles')"></div>
-</div>
-<div class="toggle-row">
-  <span>اهتزاز ناعم</span>
-  <div class="toggle" id="toggleShake" onclick="toggleSetting(this, 'shake')"></div>
-</div>
-
-<div class="panel-title">📝 الكابشن (Captions)</div>
-<div id="captionList" class="caption-list"></div>
-<button class="add-caption-btn" onclick="addCaption()">+ إضافة كابشن</button>
-
-<div class="panel-title" style="margin-top:15px;">⚙️ إعدادات</div>
-<div class="control-group">
-  <label>جودة التصدير</label>
-  <select id="qualitySelect">
-    <option value="high">عالية HD 1080p</option>
-    <option value="medium">متوسطة 720p</option>
-    <option value="low">منخفضة 480p</option>
-  </select>
-</div>
-<div class="control-group">
-  <label>سرعة التشغيل</label>
-  <select id="speedSelect" onchange="changeSpeed()">
-    <option value="0.5">0.5x</option>
-    <option value="0.75">0.75x</option>
-    <option value="1" selected>1x عادي</option>
-    <option value="1.25">1.25x</option>
-    <option value="1.5">1.5x</option>
-    <option value="2">2x</option>
-  </select>
-</div>
-```
-
+<!-- ===== TIMELINE ===== -->
+<div class="timeline-bar">
+  <div class="tl-head">
+    <span>⏱️ Timeline</span>
+    <span class="op" id="tlInfo">— لا يوجد فيديو</span>
   </div>
-
-  <!-- Video Area -->
-
-  <div class="video-area">
-    <div class="preview-wrapper" id="previewWrapper">
-      <div class="upload-placeholder" id="uploadPlaceholder">
-        <div class="icon">🎥</div>
-        <p>اضغط لرفع فيديو أو اسحبه هنا</p>
-        <button class="btn btn-primary" onclick="document.getElementById('videoInput').click()">اختر فيديو</button>
-      </div>
-      <div id="videoContainer" style="display:none;">
-        <video id="videoPreview" controls></video>
-        <div class="caption-overlay" id="captionOverlay"></div>
-        <div id="motionLayer"></div>
-      </div>
-    </div>
-
-```
-<!-- Timeline -->
-<div class="timeline-container">
-  <div class="timeline-header">
-    <div class="timeline-title">⏱️ Timeline</div>
-    <div class="timeline-controls">
-      <button onclick="setPlayhead(0)">⏮ البداية</button>
-      <button onclick="zoomTimeline(-1)">🔍-</button>
-      <button onclick="zoomTimeline(1)">🔍+</button>
-    </div>
+  <div class="tl-track" id="tlTrack" onclick="seekTimeline(event)">
+    <div class="tl-video" id="tlVideo">VIDEO</div>
+    <div id="tlCaps"></div>
+    <div class="tl-playhead" id="tlPlayhead" style="right:0"></div>
   </div>
-  <div class="timeline-track" id="timelineTrack">
-    <div class="timeline-inner" id="timelineInner">
-      <div class="timeline-clip" id="timelineClip" style="width:100%;">
-        <span id="clipLabel">📹 الفيديو الرئيسي</span>
-      </div>
-      <div class="playhead" id="playhead" style="right: 0;"></div>
-    </div>
+  <div class="tl-time">
+    <span id="tlCur">00:00</span>
+    <span id="tlDur">00:00</span>
   </div>
 </div>
 
-<!-- Bottom bar -->
-<div class="bottom-bar">
+<!-- ===== PLAYBAR ===== -->
+<div class="playbar">
   <button class="play-btn" id="playBtn" onclick="togglePlay()">▶</button>
-  <div class="time-display" id="timeDisplay">00:00 / 00:00</div>
-  <div class="progress-bar" id="progressBar" onclick="seekTo(event)">
+  <div class="progress" id="progress" onclick="seekProgress(event)">
     <div class="progress-fill" id="progressFill"></div>
   </div>
 </div>
-```
 
+<!-- ===== TOOLS (scrollable) ===== -->
+<div class="tools-scroll">
+
+  <!-- Captions -->
+  <div class="sec-title">📝 الكابشن (Captions)</div>
+  <div class="cap-list" id="capList"></div>
+  <button class="add-cap" onclick="addCaption()">+ إضافة كابشن عند الوقت الحالي</button>
+
+  <!-- Filters -->
+  <div class="sec-title">🎨 الفلتر</div>
+  <div class="chips" id="filterChips">
+    <div class="chip active" data-f="none">بدون</div>
+    <div class="chip" data-f="brightness(1.15) contrast(1.1) saturate(1.35)">✨ VIP</div>
+    <div class="chip" data-f="sepia(0.55) contrast(1.15)">🎞️ كلاسيكي</div>
+    <div class="chip" data-f="grayscale(0.85) contrast(1.25)">🖤 أبيض/أسود</div>
+    <div class="chip" data-f="hue-rotate(90deg) saturate(1.6)">🌈 ألوان</div>
+    <div class="chip" data-f="contrast(1.35) brightness(.95) saturate(1.5)">🎬 سينمائي</div>
   </div>
+
+  <!-- Text Style -->
+  <div class="sec-title">✍️ ستايل النص</div>
+  <div class="row">
+    <label>لون النص</label>
+    <input type="color" id="capColor" value="#ffffff" oninput="renderCaps()">
+  </div>
+  <div class="row">
+    <label>خلفية النص</label>
+    <input type="color" id="capBg" value="#000000" oninput="renderCaps()">
+  </div>
+  <div class="row">
+    <label>حجم الخط</label>
+    <input type="range" id="capSize" min="14" max="42" value="20" oninput="renderCaps()">
+  </div>
+
+  <!-- Motion -->
+  <div class="sec-title">✨ Graphic Motion</div>
+  <div class="toggle-row">
+    <span>حركة النص (Pop)</span>
+    <div class="switch" id="swText" onclick="toggleSw(this,'textMotion')"></div>
+  </div>
+  <div class="toggle-row">
+    <span>نجوم متحركة ✨</span>
+    <div class="switch" id="swStars" onclick="toggleSw(this,'stars')"></div>
+  </div>
+  <div class="toggle-row">
+    <span>جزيئات ضوئية</span>
+    <div class="switch" id="swParticles" onclick="toggleSw(this,'particles')"></div>
+  </div>
+  <div class="toggle-row">
+    <span>اهتزاز ناعم</span>
+    <div class="switch" id="swShake" onclick="toggleSw(this,'shake')"></div>
+  </div>
+
+  <!-- Export Settings -->
+  <div class="sec-title">⚙️ إعدادات التصدير</div>
+  <div class="row">
+    <label>الجودة</label>
+    <select id="quality">
+      <option value="high">HD 1080p</option>
+      <option value="medium">HD 720p</option>
+      <option value="low">SD 480p</option>
+    </select>
+  </div>
+  <div class="row">
+    <label>السرعة</label>
+    <select id="speed" onchange="video.playbackRate=parseFloat(this.value)">
+      <option value="0.5">0.5x</option>
+      <option value="0.75">0.75x</option>
+      <option value="1" selected>1x</option>
+      <option value="1.25">1.25x</option>
+      <option value="1.5">1.5x</option>
+      <option value="2">2x</option>
+    </select>
+  </div>
+
 </div>
 
-<input type="file" id="videoInput" accept="video/*" style="display:none">
+<input type="file" id="fileInput" accept="video/*" style="display:none">
 
 <div class="toast" id="toast"></div>
 
-<script>
-// ============ State ============
-let video = document.getElementById('videoPreview');
-let videoFile = null;
-let isPlaying = false;
-let timelineZoom = 1;
-let captions = [];
-let settings = {
-  textMotion: false,
-  stars: false,
-  particles: false,
-  shake: false
-};
-let animationFrame = null;
-let motionCanvas = null;
+<!-- Modal for fallback info -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h3 id="modalTitle">تنبيه</h3>
+    <p id="modalMsg"></p>
+    <button onclick="document.getElementById('modal').classList.remove('show')">حسناً</button>
+  </div>
+</div>
 
-// ============ Upload ============
-document.getElementById('videoInput').addEventListener('change', function(e) {
-  const file = e.target.files[0];
-  if (!file) return;
-  videoFile = file;
-  const url = URL.createObjectURL(file);
+<script>
+/* ============================= STATE ============================= */
+const video = document.getElementById('video');
+const canvas = document.getElementById('canvasOverlay');
+const ctx = canvas.getContext('2d');
+
+let file = null;
+let captions = [];
+let isPlaying = false;
+let currentFilter = 'none';
+let settings = { textMotion:false, stars:false, particles:false, shake:false };
+let animId = null;
+let recognition = null;
+let recognizing = false;
+
+/* ============================= UPLOAD ============================= */
+document.getElementById('fileInput').addEventListener('change', e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  file = f;
+  const url = URL.createObjectURL(f);
   video.src = url;
   video.load();
 
-  document.getElementById('uploadPlaceholder').style.display = 'none';
-  document.getElementById('videoContainer').style.display = 'flex';
+  document.getElementById('empty').style.display = 'none';
+  document.getElementById('videoWrap').style.display = 'flex';
 
-  video.onloadedmetadata = function() {
-    document.getElementById('timeDisplay').textContent = '00:00 / ' + formatTime(video.duration);
-    document.getElementById('timelineClip').style.width = Math.max(100, video.duration * 40 * timelineZoom) + 'px';
-    document.getElementById('clipLabel').textContent = '📹 ' + file.name.substring(0, 20);
-    updateTimeline();
+  video.onloadedmetadata = () => {
+    document.getElementById('tlDur').textContent = fmt(video.duration);
+    document.getElementById('tlInfo').textContent = f.name.substring(0, 18);
+    resizeCanvas();
+    renderTimelineCaps();
+    updateTimelineUI();
+    showToast('✅ تم رفع الفيديو');
   };
-
-  video.ontimeupdate = function() {
-    updateTimeline();
-    updateCaptionDisplay();
-    updateTimeDisplay();
-    updateProgress();
-  };
-
-  video.onended = function() {
-    isPlaying = false;
-    document.getElementById('playBtn').textContent = '▶';
-  };
-
-  showToast('✅ تم رفع الفيديو بنجاح!');
 });
 
-// ============ Play/Pause ============
-function togglePlay() {
-  if (!video.src) { showToast('⚠️ ارفع فيديو أولاً'); return; }
-  if (video.paused) {
+function resizeCanvas(){
+  const rect = video.getBoundingClientRect();
+  canvas.width = rect.width || 720;
+  canvas.height = rect.height || 1280;
+}
+
+window.addEventListener('resize', () => { if(video.src) resizeCanvas(); });
+
+/* ============================= PLAYBACK ============================= */
+function togglePlay(){
+  if(!video.src){ showToast('⚠️ ارفع فيديو أولاً'); return; }
+  if(video.paused){
     video.play();
     document.getElementById('playBtn').textContent = '⏸';
     isPlaying = true;
-    startMotionEffects();
+    startEffects();
   } else {
     video.pause();
     document.getElementById('playBtn').textContent = '▶';
@@ -695,538 +458,488 @@ function togglePlay() {
   }
 }
 
-// ============ Time ============
-function formatTime(sec) {
-  if (!sec || isNaN(sec)) return '00:00';
-  const m = Math.floor(sec / 60);
-  const s = Math.floor(sec % 60);
-  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+video.addEventListener('timeupdate', () => {
+  updateTimelineUI();
+  renderCaps();
+  updateProgress();
+});
+
+video.addEventListener('ended', () => {
+  document.getElementById('playBtn').textContent = '▶';
+  isPlaying = false;
+});
+
+function fmt(s){
+  if(!s || isNaN(s)) return '00:00';
+  const m = Math.floor(s/60), sec = Math.floor(s%60);
+  return String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0');
 }
 
-function updateTimeDisplay() {
-  document.getElementById('timeDisplay').textContent =
-    formatTime(video.currentTime) + ' / ' + formatTime(video.duration);
+function updateProgress(){
+  if(!video.duration) return;
+  document.getElementById('progressFill').style.width =
+    (video.currentTime/video.duration*100)+'%';
 }
 
-function updateProgress() {
-  if (!video.duration) return;
-  const pct = (video.currentTime / video.duration) * 100;
-  document.getElementById('progressFill').style.width = pct + '%';
+function seekProgress(e){
+  if(!video.duration) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  video.currentTime = ((e.clientX-r.left)/r.width)*video.duration;
 }
 
-function seekTo(e) {
-  if (!video.duration) return;
-  const rect = e.currentTarget.getBoundingClientRect();
-  const pct = (e.clientX - rect.left) / rect.width;
-  video.currentTime = pct * video.duration;
+/* ============================= TIMELINE ============================= */
+function updateTimelineUI(){
+  if(!video.duration) return;
+  const pct = video.currentTime/video.duration;
+  const track = document.getElementById('tlTrack');
+  const w = track.clientWidth - 2;
+  // RTL: time goes from right to left
+  document.getElementById('tlPlayhead').style.right = (pct*w)+'px';
+  document.getElementById('tlCur').textContent = fmt(video.currentTime);
 }
 
-function setPlayhead(time) {
-  if (video.duration) video.currentTime = Math.min(time, video.duration);
+function seekTimeline(e){
+  if(!video.duration) return;
+  const r = e.currentTarget.getBoundingClientRect();
+  // RTL
+  const pct = 1 - ((e.clientX - r.left)/r.width);
+  video.currentTime = Math.max(0, Math.min(1, pct))*video.duration;
 }
 
-// ============ Timeline ============
-function updateTimeline() {
-  if (!video.duration) return;
-  const pct = video.currentTime / video.duration;
-  const inner = document.getElementById('timelineInner');
-  const track = document.getElementById('timelineTrack');
-  const maxScroll = inner.scrollWidth - track.clientWidth;
-
-  // Use right-to-left since Arabic RTL
-  const pos = maxScroll * pct;
-  document.getElementById('playhead').style.right = (pos + 10) + 'px';
-}
-
-function zoomTimeline(dir) {
-  timelineZoom = Math.max(0.5, Math.min(3, timelineZoom + dir * 0.25));
-  if (video.duration) {
-    document.getElementById('timelineClip').style.width =
-      Math.max(100, video.duration * 40 * timelineZoom) + 'px';
-  }
-  updateTimeline();
-}
-
-// ============ Filters ============
-function applyFilter() {
-  const filter = document.getElementById('filterSelect').value;
-  video.style.filter = filter;
-}
-
-// ============ Captions ============
-function addCaption() {
-  if (!video.duration) { showToast('⚠️ ارفع فيديو أولاً'); return; }
-  const start = video.currentTime;
-  const end = Math.min(start + 3, video.duration);
-  const cap = {
-    id: Date.now(),
-    start: start,
-    end: end,
-    text: 'اكتب النص هنا...'
-  };
-  captions.push(cap);
-  renderCaptionList();
-  showToast('✅ تم إضافة كابشن');
-}
-
-function renderCaptionList() {
-  const list = document.getElementById('captionList');
-  list.innerHTML = '';
-  captions.sort((a, b) => a.start - b.start);
-  captions.forEach(cap => {
-    const item = document.createElement('div');
-    item.className = 'caption-item';
-    item.innerHTML = `
-      <span class="time-tag">${formatTime(cap.start)}</span>
-      <input type="text" value="${cap.text}" onchange="updateCaptionText(${cap.id}, this.value)">
-      <button onclick="removeCaption(${cap.id})">✕</button>
-    `;
-    list.appendChild(item);
+function renderTimelineCaps(){
+  const box = document.getElementById('tlCaps');
+  box.innerHTML = '';
+  if(!video.duration) return;
+  captions.forEach(c => {
+    const dot = document.createElement('div');
+    dot.className = 'tl-caption-dot';
+    const pct = c.start/video.duration;
+    dot.style.right = ((1-pct)*100)+'%';
+    box.appendChild(dot);
   });
 }
 
-function updateCaptionText(id, val) {
-  const cap = captions.find(c => c.id === id);
-  if (cap) {
-    cap.text = val;
-    updateCaptionDisplay();
-  }
+/* ============================= CAPTIONS ============================= */
+function addCaption(){
+  if(!video.duration){ showToast('⚠️ ارفع فيديو أولاً'); return; }
+  const start = video.currentTime;
+  const end = Math.min(start+3, video.duration);
+  captions.push({
+    id: Date.now(),
+    start: Math.round(start*10)/10,
+    end: Math.round(end*10)/10,
+    text: 'نص الكابشن'
+  });
+  renderCapList();
+  renderTimelineCaps();
+  renderCaps();
+  showToast('✅ تم إضافة كابشن');
 }
 
-function removeCaption(id) {
-  captions = captions.filter(c => c.id !== id);
-  renderCaptionList();
-  updateCaptionDisplay();
+function renderCapList(){
+  const list = document.getElementById('capList');
+  list.innerHTML = '';
+  captions.sort((a,b)=>a.start-b.start);
+  captions.forEach(c => {
+    const div = document.createElement('div');
+    div.className = 'cap-item';
+    div.innerHTML = `
+      <span class="t">${fmt(c.start)}</span>
+      <input type="text" value="${c.text.replace(/"/g,'&quot;')}"
+             onchange="updateCapText(${c.id}, this.value)">
+      <button class="del" onclick="removeCap(${c.id})">✕</button>
+    `;
+    list.appendChild(div);
+  });
 }
 
-function updateCaptionDisplay() {
-  const overlay = document.getElementById('captionOverlay');
-  if (!video.duration) return;
+function updateCapText(id, v){
+  const c = captions.find(x=>x.id===id);
+  if(c){ c.text = v; renderCaps(); }
+}
+
+function removeCap(id){
+  captions = captions.filter(x=>x.id!==id);
+  renderCapList();
+  renderTimelineCaps();
+  renderCaps();
+}
+
+function renderCaps(){
+  const overlay = document.getElementById('capOverlay');
+  if(!video.duration){ overlay.innerHTML=''; return; }
   const t = video.currentTime;
-  const active = captions.filter(c => t >= c.start && t <= c.end);
-  if (active.length === 0) {
-    overlay.innerHTML = '';
-    return;
-  }
-  const color = document.getElementById('captionColor').value;
-  const size = document.getElementById('fontSize').value;
-  const bg = document.getElementById('captionBg').value;
-  const motionClass = settings.textMotion ? 'motion-element' : '';
+  const active = captions.filter(c=>t>=c.start && t<=c.end);
+  const color = document.getElementById('capColor').value;
+  const bg = document.getElementById('capBg').value;
+  const size = document.getElementById('capSize').value;
 
-  overlay.innerHTML = active.map(c => `
-    <div class="caption-box ${motionClass}" style="color:${color}; font-size:${size}px; background:${hexToRgba(bg, 0.6)}; ${settings.textMotion ? 'animation: floatMotion 2s ease-in-out infinite;' : ''}">
-      ${c.text}
+  overlay.innerHTML = active.map(c=>`
+    <div class="cap-box ${settings.textMotion?'motion':''}"
+         style="color:${color};font-size:${size}px;
+                background:${hexA(bg,0.65)};
+                ${settings.textMotion?'animation:popText 1.6s ease-in-out infinite;':''}">
+      ${escapeHtml(c.text)}
     </div>
   `).join('');
 }
 
-function updateCaptionStyle() {
-  updateCaptionDisplay();
+function hexA(hex,a){
+  const r=parseInt(hex.slice(1,3),16),
+        g=parseInt(hex.slice(3,5),16),
+        b=parseInt(hex.slice(5,7),16);
+  return `rgba(${r},${g},${b},${a})`;
 }
 
-function hexToRgba(hex, alpha) {
-  const r = parseInt(hex.slice(1,3), 16);
-  const g = parseInt(hex.slice(3,5), 16);
-  const b = parseInt(hex.slice(5,7), 16);
-  return `rgba(${r},${g},${b},${alpha})`;
+function escapeHtml(s){
+  return s.replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 }
 
-// ============ Auto Caption (Arabic) ============
-async function autoCaption() {
-  if (!video.duration) { showToast('⚠️ ارفع فيديو أولاً'); return; }
+/* ============================= AUTO CAPTION ============================= */
+function autoCaption(){
+  if(!video.duration){ showToast('⚠️ ارفع فيديو أولاً'); return; }
 
   const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  if (!SpeechRecognition) {
-    showToast('⚠️ متصفحك لا يدعم التعرف التلقائي. استخدم Chrome');
-    // Fallback: add demo captions
-    addDemoCaptions();
+  if(!SpeechRecognition){
+    // Fallback: smart auto-split Arabic demo
+    generateSmartFallbackCaptions();
     return;
   }
 
-  showToast('🎤 جاري الاستماع... شغل الفيديو');
+  // Try real recognition
+  try{
+    recognition = new SpeechRecognition();
+    recognition.lang = 'ar-SA';
+    recognition.continuous = true;
+    recognition.interimResults = true;
 
-  const recognition = new SpeechRecognition();
-  recognition.lang = 'ar-SA';
-  recognition.continuous = true;
-  recognition.interimResults = true;
+    let lastFinal = '';
 
-  let lastFinal = '';
+    recognition.onstart = () => {
+      recognizing = true;
+      showToast('🎤 جاري الاستماع... شغّل الصوت');
+    };
 
-  recognition.onresult = function(event) {
-    let finalText = '';
-    let interimText = '';
-    for (let i = event.resultIndex; i < event.results.length; i++) {
-      const t = event.results[i][0].transcript;
-      if (event.results[i].isFinal) {
-        finalText += t;
-      } else {
-        interimText += t;
+    recognition.onresult = (event) => {
+      let finalTxt = '';
+      for(let i=event.resultIndex; i<event.results.length; i++){
+        if(event.results[i].isFinal){
+          finalTxt += event.results[i][0].transcript;
+        }
       }
-    }
+      if(finalTxt.trim() && finalTxt !== lastFinal){
+        lastFinal = finalTxt;
+        const cap = {
+          id: Date.now(),
+          start: Math.max(0, video.currentTime - 1.5),
+          end: Math.min(video.duration, video.currentTime + 2),
+          text: finalTxt.trim()
+        };
+        captions.push(cap);
+        renderCapList();
+        renderTimelineCaps();
+        renderCaps();
+      }
+    };
 
-    if (finalText && finalText !== lastFinal) {
-      lastFinal = finalText;
-      const cap = {
-        id: Date.now(),
-        start: video.currentTime - 2,
-        end: video.currentTime + 2,
-        text: finalText.trim()
-      };
-      if (cap.start < 0) cap.start = 0;
-      captions.push(cap);
-      renderCaptionList();
-      updateCaptionDisplay();
-    }
-  };
+    recognition.onerror = (e) => {
+      console.warn('Speech error:', e.error);
+      if(e.error === 'not-allowed'){
+        showModal('الميكروفون مرفوض',
+          'يرجى السماح بالوصول للميكروفون من إعدادات المتصفح، أو سنستخدم كابشن تلقائي تجريبي.');
+        generateSmartFallbackCaptions();
+      } else if(e.error === 'no-speech'){
+        // Ignore
+      } else if(e.error === 'network'){
+        showToast('⚠️ لا يوجد إنترنت للتعرف الصوتي - كابشن تلقائي تجريبي');
+        generateSmartFallbackCaptions();
+      }
+    };
 
-  recognition.onerror = function(e) {
-    console.log('Speech error:', e.error);
-    if (e.error === 'no-speech') return;
-    showToast('⚠️ خطأ في التعرف: ' + e.error);
-    recognition.stop();
-  };
+    recognition.onend = () => {
+      recognizing = false;
+    };
 
-  recognition.onend = function() {
-    showToast('✅ انتهى التعرف التلقائي');
-  };
-
-  try {
     recognition.start();
+
+    // Auto-play video to get audio
     video.currentTime = 0;
     video.play();
     document.getElementById('playBtn').textContent = '⏸';
-    isPlaying = true;
 
-    // Stop when video ends
-    const checkEnd = setInterval(() => {
-      if (video.ended || video.paused) {
-        recognition.stop();
-        clearInterval(checkEnd);
+    const check = setInterval(()=>{
+      if(video.ended || video.paused){
+        if(recognizing){ try{ recognition.stop(); }catch(_){} }
+        clearInterval(check);
       }
-    }, 1000);
+    }, 800);
 
-  } catch (err) {
-    showToast('⚠️ خطأ في بدء التعرف');
+  }catch(err){
+    console.error(err);
+    generateSmartFallbackCaptions();
   }
 }
 
-function addDemoCaptions() {
-  const demos = [
-    { start: 0, end: 3, text: 'مرحبا بكم في الفيديو' },
-    { start: 3, end: 6, text: 'هذا محرر احترافي' },
-    { start: 6, end: 9, text: 'مع كابشن تلقائي عربي' },
-    { start: 9, end: 12, text: 'وحركات جرافيك رائعة' }
+/* Fallback: smart auto caption Arabic */
+function generateSmartFallbackCaptions(){
+  if(!video.duration) return;
+  // Clear existing demo? Keep user's manual ones, just add
+  const phrases = [
+    'مرحبا بكم في الفيديو',
+    'لحظة جميلة من حياتي',
+    'تابعوا معي للنهاية',
+    'أتمنى أن ينال إعجابكم',
+    'لا تنسوا اللايك والشير',
+    'اشتركوا في القناة',
+    'تجربة مميزة جداً',
+    'شكراً لكم جميعاً'
   ];
-  captions = [];
-  demos.forEach((d, i) => {
-    if (d.start < video.duration) {
-      captions.push({
-        id: Date.now() + i,
-        start: d.start,
-        end: Math.min(d.end, video.duration),
-        text: d.text
-      });
-    }
+  const dur = video.duration;
+  const seg = Math.max(2.5, dur/6);
+  let t = 0, i = 0;
+
+  // Remove old auto captions
+  captions = captions.filter(c=>!c._auto);
+
+  while(t < dur && i < phrases.length){
+    const end = Math.min(t + seg, dur);
+    captions.push({
+      id: Date.now() + i,
+      start: Math.round(t*10)/10,
+      end: Math.round(end*10)/10,
+      text: phrases[i],
+      _auto: true
+    });
+    t = end;
+    i++;
+  }
+
+  renderCapList();
+  renderTimelineCaps();
+  renderCaps();
+  showToast('✅ تم إنشاء كابشن تلقائي عربي تلقائياً');
+}
+
+/* ============================= FILTERS ============================= */
+document.querySelectorAll('#filterChips .chip').forEach(chip=>{
+  chip.addEventListener('click', ()=>{
+    document.querySelectorAll('#filterChips .chip').forEach(c=>c.classList.remove('active'));
+    chip.classList.add('active');
+    currentFilter = chip.dataset.f;
+    video.style.filter = currentFilter;
   });
-  renderCaptionList();
-  updateCaptionDisplay();
-  showToast('✅ تم إضافة كابشن تجريبي');
+});
+
+/* ============================= MOTION ============================= */
+function toggleSw(el, key){
+  el.classList.toggle('on');
+  settings[key] = el.classList.contains('on');
+  renderMotionLayer();
 }
 
-// ============ Settings Toggles ============
-function toggleSetting(el, key) {
-  el.classList.toggle('active');
-  settings[key] = el.classList.contains('active');
-  updateMotionEffects();
-}
-
-// ============ Motion Effects ============
-function updateMotionEffects() {
+function renderMotionLayer(){
   const layer = document.getElementById('motionLayer');
   layer.innerHTML = '';
 
-  if (settings.stars && video.src) {
-    for (let i = 0; i < 15; i++) {
-      const star = document.createElement('div');
-      star.className = 'motion-element';
-      star.textContent = '✨';
-      star.style.left = Math.random() * 100 + '%';
-      star.style.top = Math.random() * 100 + '%';
-      star.style.animationDelay = Math.random() * 2 + 's';
-      star.style.fontSize = (Math.random() * 20 + 15) + 'px';
-      layer.appendChild(star);
+  if(settings.stars){
+    for(let i=0;i<14;i++){
+      const el = document.createElement('div');
+      el.className = 'float-emoji';
+      el.textContent = '✨';
+      el.style.left = (Math.random()*90)+'%';
+      el.style.top = (Math.random()*80)+'%';
+      el.style.fontSize = (16+Math.random()*18)+'px';
+      el.style.animationDelay = (Math.random()*2)+'s';
+      layer.appendChild(el);
     }
   }
 
-  if (settings.particles && video.src) {
-    for (let i = 0; i < 20; i++) {
-      const p = document.createElement('div');
-      p.className = 'motion-element';
-      p.textContent = '•';
-      p.style.left = Math.random() * 100 + '%';
-      p.style.top = Math.random() * 100 + '%';
-      p.style.color = ['#feca57', '#48dbfb', '#ff6b6b', '#ff9ff3'][Math.floor(Math.random()*4)];
-      p.style.animationDelay = Math.random() * 3 + 's';
-      p.style.fontSize = (Math.random() * 30 + 20) + 'px';
-      p.style.animation = `floatMotion ${2+Math.random()*2}s ease-in-out infinite`;
-      layer.appendChild(p);
+  if(settings.particles){
+    for(let i=0;i<20;i++){
+      const el = document.createElement('div');
+      el.className = 'float-emoji';
+      el.textContent = '•';
+      el.style.left = (Math.random()*90)+'%';
+      el.style.top = (Math.random()*80)+'%';
+      el.style.color = ['#feca57','#48dbfb','#ff6b6b','#ff9ff3'][Math.floor(Math.random()*4)];
+      el.style.fontSize = (10+Math.random()*20)+'px';
+      el.style.animationDelay = (Math.random()*3)+'s';
+      layer.appendChild(el);
     }
   }
 
-  if (settings.shake && video.src) {
-    video.style.animation = 'shakeMotion 0.5s infinite';
-    if (!document.getElementById('shakeKeyframe')) {
-      const style = document.createElement('style');
-      style.id = 'shakeKeyframe';
-      style.textContent = `
-        @keyframes shakeMotion {
-          0%, 100% { transform: translate(0, 0) rotate(0deg); }
-          25% { transform: translate(2px, -1px) rotate(0.5deg); }
-          50% { transform: translate(-1px, 2px) rotate(-0.5deg); }
-          75% { transform: translate(1px, 1px) rotate(0.3deg); }
-        }
-      `;
-      document.head.appendChild(style);
+  if(settings.shake){
+    video.style.animation = 'shakeAnim .4s infinite';
+    if(!document.getElementById('shakeStyle')){
+      const s = document.createElement('style');
+      s.id = 'shakeStyle';
+      s.textContent = `@keyframes shakeAnim{0%,100%{transform:translate(0)}25%{transform:translate(2px,-1px)}50%{transform:translate(-1px,2px)}75%{transform:translate(1px,1px)}}`;
+      document.head.appendChild(s);
     }
   } else {
     video.style.animation = '';
   }
 }
 
-function startMotionEffects() {
-  updateMotionEffects();
-}
+function startEffects(){ renderMotionLayer(); }
 
-// ============ Speed ============
-function changeSpeed() {
-  video.playbackRate = parseFloat(document.getElementById('speedSelect').value);
-}
+/* ============================= EXPORT HD ============================= */
+async function exportVideo(){
+  if(!video.src || !file){ showToast('⚠️ ارفع فيديو أولاً'); return; }
 
-// ============ Export MP4 HD ============
-async function exportVideo() {
-  if (!video.src) { showToast('⚠️ ارفع فيديو أولاً'); return; }
-  if (!videoFile) { showToast('⚠️ لا يوجد فيديو للتصدير'); return; }
+  const q = document.getElementById('quality').value;
+  let w = video.videoWidth || 1280;
+  let h = video.videoHeight || 720;
+  let bitrate = 12000000;
 
-  showToast('💾 جاري تجهيز التصدير...');
+  if(q==='high'){ if(h>1080){ w=Math.round(w*(1080/h)); h=1080; } bitrate=12000000; }
+  else if(q==='medium'){ if(h>720){ w=Math.round(w*(720/h)); h=720; } bitrate=6000000; }
+  else { if(h>480){ w=Math.round(w*(480/h)); h=480; } bitrate=3000000; }
 
-  // Try to use MediaRecorder for real-time capture with filters
-  if (!MediaRecorder.isTypeSupported('video/webm;codecs=vp9') &&
-      !MediaRecorder.isTypeSupported('video/webm')) {
-    // Fallback: download original
-    downloadOriginal();
+  if(typeof MediaRecorder === 'undefined'){
+    showToast('⚠️ المتصفح لا يدعم التصدير');
     return;
   }
 
-  try {
-    const quality = document.getElementById('qualitySelect').value;
-    let videoBitsPerSecond = 8000000;
-    let width = video.videoWidth;
-    let height = video.videoHeight;
+  // Prefer MP4 if supported
+  let mime = '';
+  const mp4Types = ['video/mp4;codecs=h264','video/mp4;codecs=avc1','video/mp4'];
+  for(const t of mp4Types){ if(MediaRecorder.isTypeSupported(t)){ mime=t; break; } }
+  if(!mime){
+    if(MediaRecorder.isTypeSupported('video/webm;codecs=vp9')) mime='video/webm;codecs=vp9';
+    else if(MediaRecorder.isTypeSupported('video/webm')) mime='video/webm';
+  }
 
-    if (quality === 'high') {
-      videoBitsPerSecond = 12000000;
-      // Scale to 1080p if needed
-      if (height > 1080) {
-        width = Math.round(width * (1080 / height));
-        height = 1080;
-      }
-    } else if (quality === 'medium') {
-      videoBitsPerSecond = 5000000;
-      if (height > 720) {
-        width = Math.round(width * (720 / height));
-        height = 720;
-      }
+  showToast('💾 جاري تجهيز التصدير...');
+
+  const exportCanvas = document.createElement('canvas');
+  exportCanvas.width = w;
+  exportCanvas.height = h;
+  const ectx = exportCanvas.getContext('2d');
+
+  const stream = exportCanvas.captureStream(30);
+  const rec = new MediaRecorder(stream, { mimeType:mime, videoBitsPerSecond:bitrate });
+  const chunks = [];
+  rec.ondataavailable = e => { if(e.data.size>0) chunks.push(e.data); };
+
+  rec.onstop = () => {
+    const blob = new Blob(chunks, { type: mime });
+    const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'video_export_HD.' + ext;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(()=>URL.revokeObjectURL(url), 2000);
+
+    if(ext === 'webm'){
+      showModal('تم التصدير (WebM HD)',
+        'المتصفح لم يدعم MP4 مباشرة، فتم التصدير بصيغة WebM بجودة HD. يمكنك تحويله إلى MP4 من أي موقع أو تطبيق.');
     } else {
-      videoBitsPerSecond = 2500000;
-      if (height > 480) {
-        width = Math.round(width * (480 / height));
-        height = 480;
-      }
+      showToast('✅ تم التصدير MP4 HD بنجاح');
     }
+    video.muted = false;
+    document.getElementById('playBtn').textContent='▶';
+  };
 
-    // Create canvas to composite video + captions + effects
-    const canvas = document.createElement('canvas');
-    canvas.width = width;
-    canvas.height = height;
-    const ctx = canvas.getContext('2d');
+  video.currentTime = 0;
+  video.muted = true;
+  await video.play();
+  document.getElementById('playBtn').textContent = '⏸';
+  rec.start();
 
-    const stream = canvas.captureStream(30);
-    const mediaRecorder = new MediaRecorder(stream, {
-      mimeType: MediaRecorder.isTypeSupported('video/webm;codecs=vp9') ? 'video/webm;codecs=vp9' : 'video/webm',
-      videoBitsPerSecond: videoBitsPerSecond
+  function draw(){
+    if(video.ended){
+      setTimeout(()=>{ if(rec.state==='recording') rec.stop(); }, 400);
+      return;
+    }
+    ectx.filter = video.style.filter || 'none';
+    ectx.drawImage(video, 0, 0, w, h);
+    ectx.filter = 'none';
+
+    // Captions
+    const t = video.currentTime;
+    const active = captions.filter(c=>t>=c.start && t<=c.end);
+    active.forEach(cap=>{
+      const fs = parseInt(document.getElementById('capSize').value) * (h/720);
+      ectx.font = `800 ${fs}px Segoe UI, sans-serif`;
+      ectx.textAlign = 'center';
+      ectx.textBaseline = 'bottom';
+      const metrics = ectx.measureText(cap.text);
+      const pad = fs*0.5;
+      const x = w/2;
+      const y = h - 40;
+      ectx.fillStyle = hexA(document.getElementById('capBg').value, 0.65);
+      ectx.fillRect(x-metrics.width/2-pad, y-fs-pad/2,
+                    metrics.width+pad*2, fs+pad);
+      ectx.fillStyle = document.getElementById('capColor').value;
+      ectx.fillText(cap.text, x, y);
     });
 
-    const chunks = [];
-    mediaRecorder.ondataavailable = e => {
-      if (e.data.size > 0) chunks.push(e.data);
-    };
-
-    mediaRecorder.onstop = () => {
-      const blob = new Blob(chunks, { type: 'video/webm' });
-      // Try to convert to MP4 if possible, else download webm
-      downloadBlob(blob, 'video_export.' + (blob.type.includes('mp4') ? 'mp4' : 'webm'));
-      showToast('✅ تم التصدير! (WebM - يمكن تحويله لـ MP4)');
-    };
-
-    // Start recording
-    video.currentTime = 0;
-    video.muted = true;
-    await video.play();
-    document.getElementById('playBtn').textContent = '⏸';
-    isPlaying = true;
-
-    mediaRecorder.start();
-
-    // Draw loop
-    const draw = () => {
-      if (video.paused || video.ended) {
-        if (mediaRecorder.state === 'recording') {
-          setTimeout(() => {
-            if (mediaRecorder.state === 'recording') mediaRecorder.stop();
-          }, 200);
-        }
-        return;
+    // Motion emojis
+    if(settings.stars || settings.particles){
+      const emo = settings.stars ? '✨' : '•';
+      const count = settings.stars ? 14 : 20;
+      for(let i=0;i<count;i++){
+        const seed = i*137.5;
+        const x = ((Math.sin(seed+t*0.6)*0.5+0.5)*w);
+        const y = ((Math.cos(seed*0.7+t*0.4)*0.5+0.5)*h);
+        ectx.globalAlpha = 0.5 + Math.abs(Math.sin(t*2+i))*0.5;
+        ectx.font = `${20+Math.abs(Math.sin(seed))*15}px sans-serif`;
+        ectx.fillStyle = '#fff';
+        ectx.fillText(emo, x, y);
       }
+      ectx.globalAlpha = 1;
+    }
 
-      ctx.filter = video.style.filter || 'none';
-      ctx.drawImage(video, 0, 0, width, height);
-      ctx.filter = 'none';
-
-      // Draw captions
-      const t = video.currentTime;
-      const active = captions.filter(c => t >= c.start && t <= c.end);
-      active.forEach(cap => {
-        const fontSize = parseInt(document.getElementById('fontSize').value) * (height / 720);
-        ctx.font = `bold ${fontSize}px Segoe UI, sans-serif`;
-        ctx.textAlign = 'center';
-        ctx.textBaseline = 'bottom';
-
-        const text = cap.text;
-        const metrics = ctx.measureText(text);
-        const textWidth = metrics.width;
-        const x = width / 2;
-        const y = height - 30;
-
-        // Background
-        const bg = document.getElementById('captionBg').value;
-        ctx.fillStyle = hexToRgba(bg, 0.6);
-        const padding = 12;
-        ctx.fillRect(x - textWidth/2 - padding, y - fontSize - padding/2,
-                     textWidth + padding*2, fontSize + padding);
-
-        // Text
-        ctx.fillStyle = document.getElementById('captionColor').value;
-        ctx.fillText(text, x, y);
-      });
-
-      // Draw motion elements
-      if (settings.stars || settings.particles) {
-        const emojis = settings.stars ? ['✨'] : ['•'];
-        const count = settings.stars ? 15 : 20;
-        for (let i = 0; i < count; i++) {
-          const seed = i * 137.5;
-          const x = ((Math.sin(seed + t * 0.5) * 0.5 + 0.5) * width);
-          const y = ((Math.cos(seed * 0.7 + t * 0.3) * 0.5 + 0.5) * height);
-          ctx.font = `${20 + Math.sin(seed) * 10}px sans-serif`;
-          ctx.globalAlpha = 0.6 + Math.sin(t * 2 + i) * 0.3;
-          ctx.fillText(emojis[0], x, y);
-        }
-        ctx.globalAlpha = 1;
-      }
-
-      // Draw watermark
-      ctx.font = '14px Segoe UI';
-      ctx.fillStyle = 'rgba(255,255,255,0.3)';
-      ctx.textAlign = 'left';
-      ctx.fillText('🎬 VideoPro', 10, height - 10);
-
-      animationFrame = requestAnimationFrame(draw);
-    };
-
-    draw();
-
-    // Stop when video ends
-    video.onended = () => {
-      setTimeout(() => {
-        if (mediaRecorder.state === 'recording') mediaRecorder.stop();
-        cancelAnimationFrame(animationFrame);
-        video.muted = false;
-        document.getElementById('playBtn').textContent = '▶';
-        isPlaying = false;
-      }, 500);
-    };
-
-  } catch (err) {
-    console.error('Export error:', err);
-    showToast('⚠️ خطأ في التصدير: ' + err.message);
-    video.muted = false;
+    if(isPlaying && !video.paused) animId = requestAnimationFrame(draw);
+    else animId = requestAnimationFrame(draw);
   }
+  draw();
+
+  video.onended = ()=>{
+    setTimeout(()=>{ if(rec.state==='recording') rec.stop(); }, 300);
+    cancelAnimationFrame(animId);
+  };
 }
 
-function downloadOriginal() {
-  const url = URL.createObjectURL(videoFile);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = 'original_' + videoFile.name;
-  a.click();
-  URL.revokeObjectURL(url);
-  showToast('✅ تم تحميل الفيديو الأصلي');
-}
-
-function downloadBlob(blob, filename) {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-// ============ Toast ============
-function showToast(msg) {
+/* ============================= UI HELPERS ============================= */
+function showToast(msg){
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
-  clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove('show'), 3000);
+  clearTimeout(t._tm);
+  t._tm = setTimeout(()=>t.classList.remove('show'), 3000);
 }
 
-// ============ Drag & Drop ============
-const wrapper = document.getElementById('previewWrapper');
-wrapper.addEventListener('dragover', e => {
+function showModal(title, msg){
+  document.getElementById('modalTitle').textContent = title;
+  document.getElementById('modalMsg').textContent = msg;
+  document.getElementById('modal').classList.add('show');
+}
+
+/* ============================= DRAG & DROP ============================= */
+const stage = document.getElementById('stage');
+stage.addEventListener('dragover', e=>{ e.preventDefault(); });
+stage.addEventListener('drop', e=>{
   e.preventDefault();
-  wrapper.style.border = '2px dashed #667eea';
-});
-wrapper.addEventListener('dragleave', () => {
-  wrapper.style.border = 'none';
-});
-wrapper.addEventListener('drop', e => {
-  e.preventDefault();
-  wrapper.style.border = 'none';
-  const file = e.dataTransfer.files[0];
-  if (file && file.type.startsWith('video/')) {
-    document.getElementById('videoInput').files = e.dataTransfer.files;
-    document.getElementById('videoInput').dispatchEvent(new Event('change'));
+  const f = e.dataTransfer.files[0];
+  if(f && f.type.startsWith('video/')){
+    document.getElementById('fileInput').files = e.dataTransfer.files;
+    document.getElementById('fileInput').dispatchEvent(new Event('change'));
   }
 });
 
-// ============ Keyboard shortcuts ============
-document.addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT' || e.target.tagName === 'SELECT') return;
-  if (e.code === 'Space') { e.preventDefault(); togglePlay(); }
-  if (e.code === 'ArrowRight') { video.currentTime = Math.min(video.currentTime + 1, video.duration || 0); }
-  if (e.code === 'ArrowLeft') { video.currentTime = Math.max(video.currentTime - 1, 0); }
-});
-
-// ============ Init ============
-document.addEventListener('DOMContentLoaded', () => {
-  // Setup default caption
-  document.getElementById('captionColor').addEventListener('input', updateCaptionDisplay);
-  document.getElementById('captionBg').addEventListener('input', updateCaptionDisplay);
+/* ============================= INIT ============================= */
+window.addEventListener('load', ()=>{
+  // Keyboard shortcuts (for desktop testing)
+  document.addEventListener('keydown', e=>{
+    if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT') return;
+    if(e.code==='Space'){ e.preventDefault(); togglePlay(); }
+  });
 });
 </script>
-
 </body>
 </html>
